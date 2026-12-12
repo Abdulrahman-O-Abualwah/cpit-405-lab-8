@@ -31,8 +31,7 @@ export function isValidUrl(value) {
   }
 }
 
-// Full short URL that works with BrowserRouter on any host
+// Full short URL, e.g. https://site/app/#/s/abc123 (HashRouter works on any host)
 export function shortUrl(code) {
-  const base = window.location.origin + window.location.pathname.replace(/\/(about|s\/.*)?$/, "");
-  return `${base.replace(/\/$/, "")}/s/${code}`;
+  return `${window.location.origin}${window.location.pathname}#/s/${code}`;
 }
